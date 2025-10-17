@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registration Form</title>
+
+  <!-- Font Awesome CDN for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f5f7;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      width: 320px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    .input-icon {
+      position: relative;
+    }
+
+    .input-icon i {
+      position: absolute;
+      top: 5%;
+      left: 10px;
+      transform: translateY(50%);
+      color: #aaa;
+    }
+
+    .input-icon input {
+      width: 90%;
+      padding: 8px 8px 8px 30px;
+      transition: border 0.3s, box-shadow 0.3s;
+    }
+    
+    .input-icon input:focus {
+      border-color: #4caf50;
+      box-shadow: 0 0 5px rgba(76, 175, 80, 0.5);
+      outline: none;
+    }
+
+    .error {
+      color: red;
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 10px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      background: gray;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h2>Register</h2>
+    <form id="registrationForm">
+      <label for="name">Name:</label>
+      <div class="input-icon">
+        <i class="fas fa-user"></i>
+      <input type="text" id="name" placeholder="Enter your name" />
+      <div class="error" id="nameError"></div>
+
+      <label for="email">Email:</label>
+      <div class="input-icon">
+        <i class="fas fa-envelope"></i>
+      <input type="email" id="email" placeholder="Enter your email" />
+      <div class="error" id="emailError"></div>
+
+      <label for="password">Password:</label>
+       <div class="input-icon">
+        <i class="fas fa-lock"></i>
+      <input type="password" id="password" placeholder="Create a password" />
+      <div class="error" id="passwordError"></div>
+
+      <button type="submit" id="submitBtn" disabled>Submit</button>
+    </form>
+  </div>
+
+  <script>
+    var nameInput = document.getElementById("name");
+    var emailInput = document.getElementById("email");
+    var passwordInput = document.getElementById("password");
+    var submitBtn = document.getElementById("submitBtn");
+
+    var nameError = document.getElementById("nameError");
+    var emailError = document.getElementById("emailError");
+    var passwordError = document.getElementById("passwordError");
+
+    // Track if inputs are touched
+    let touched = {
+      name: false,
+      email: false,
+      password: false
+    };
+
+    function validateForm() {
+      let isValid = true;
+
+      // Name
+      if (touched.name) {
+        if (nameInput.value.trim() === "") {
+          nameError.textContent = "Name cannot be empty.";
+          isValid = false;
+        } else {
+          nameError.textContent = "";
+        }
+      }
+
+      // Email
+      if (touched.email) {
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(emailInput.value.trim())) {
+          emailError.textContent = "Enter a valid email address.";
+          isValid = false;
+        } else {
+          emailError.textContent = "";
+        }
+      }
+
+      // Password
+      if (touched.password) {
+        if (passwordInput.value.length < 6) {
+          passwordError.textContent = "Password must be at least 6 characters.";
+          isValid = false;
+        } else {
+          passwordError.textContent = "";
+        }
+      }
+
+      // Enable submit button only if all fields are valid
+      if (
+        nameInput.value.trim() !== "" &&
+        /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim()) &&
+        passwordInput.value.length >= 6
+      ) {
+        submitBtn.disabled = false;
+      } else {
+        submitBtn.disabled = true;
+      }
+    }
+
+    // Set touched flags on blur (when the user leaves the field)
+    nameInput.addEventListener("blur",function() {
+      touched.name = true;
+      validateForm();
+    });
+
+    emailInput.addEventListener("blur",function() {
+      touched.email = true;
+      validateForm();
+    });
+
+    passwordInput.addEventListener("blur",function() {
+      touched.password = true;
+      validateForm();
+    });
+
+    // Real-time validation while typing (only validates touched fields)
+    nameInput.addEventListener("input", validateForm);
+    emailInput.addEventListener("input", validateForm);
+    passwordInput.addEventListener("input", validateForm);
+
+    // Prevent actual submission
+    document.getElementById("registrationForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      alert("Form submitted successfully!");
+    });
+  </script>
+</body>
+
+</html>
